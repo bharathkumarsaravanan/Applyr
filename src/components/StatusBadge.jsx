@@ -1,8 +1,8 @@
 const STATUS_STYLES = {
-    Applied: 'bg-[#2a2a2a] text-[#a1a1a1] border border-[#3a3a3a]',
-    Interview: 'bg-transparent text-white border border-white',
-    Offer: 'bg-[#2a2a2a] text-white border border-[#555] font-semibold',
-    Rejected: 'bg-[#1a1a1a] text-[#555] border border-[#2a2a2a]',
+    Offer: 'bg-[#1f1f1f] text-white border border-white font-semibold',
+    Interview: 'bg-[#1a1a1a] text-[#c0c0c0] border border-[#555]',
+    Applied: 'bg-[#1a1a1a] text-[#888] border border-[#2a2a2a]',
+    Rejected: 'bg-[#111] text-[#444] border border-[#1f1f1f]',
 };
 
 export default function StatusBadge({ status }) {

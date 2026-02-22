@@ -5,6 +5,8 @@ import FilterBar from './components/FilterBar';
 import JobTable from './components/JobTable';
 import ExportButton from './components/ExportButton';
 
+const STAT_STATUSES = ['Applied', 'Interview', 'Offer', 'Rejected'];
+
 export default function App() {
   const { jobs, addJob, updateJob, deleteJob } = useJobs();
   const [search, setSearch] = useState('');
@@ -46,6 +48,9 @@ export default function App() {
             </h2>
             <div className="flex-1 h-px bg-[#1f1f1f]" />
           </div>
+          <p className="text-xs text-[#3a3a3a] mb-3">
+            Add your first job application to start tracking your progress.
+          </p>
           <div className="bg-[#121212] border border-[#1f1f1f] rounded p-5">
             <JobForm onAdd={addJob} />
           </div>
@@ -64,6 +69,21 @@ export default function App() {
             <ExportButton jobs={jobs} />
           </div>
 
+          {/* Stats Summary Bar */}
+          <div className="grid grid-cols-4 gap-3 mb-6">
+            {STAT_STATUSES.map((s) => (
+              <div
+                key={s}
+                className="bg-[#121212] border border-[#1f1f1f] rounded px-4 py-3"
+              >
+                <div className="text-xl font-semibold text-white tabular-nums">
+                  {jobs.filter((j) => j.status === s).length}
+                </div>
+                <div className="text-xs text-[#555] mt-0.5">{s}</div>
+              </div>
+            ))}
+          </div>
+
           <div className="space-y-4">
             <FilterBar
               search={search}
@@ -77,7 +97,7 @@ export default function App() {
 
         {/* Footer */}
         <footer className="text-center text-xs text-[#2a2a2a] pb-4">
-          TrackMyJobs — all data stored locally in your browser
+          TrackMyJobs — All data stored locally in your browser.
         </footer>
       </div>
     </div>

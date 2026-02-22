@@ -5,8 +5,11 @@ const COLS = ['Company', 'Role', 'Date Applied', 'Status', 'Actions'];
 export default function JobTable({ jobs, onUpdate, onDelete }) {
     if (!jobs.length) {
         return (
-            <div className="text-center py-16 text-[#333] text-sm">
-                No applications found. Add one above.
+            <div className="text-center py-16 space-y-2">
+                <p className="text-sm text-[#555]">Your job search starts here</p>
+                <p className="text-xs text-[#333]">
+                    Track applications. Follow interviews. Stay organized.
+                </p>
             </div>
         );
     }
